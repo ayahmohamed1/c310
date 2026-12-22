@@ -8,7 +8,7 @@ interface Props {
 
 type ScreenType = 
   | 'gift_intro' | 'cake_lit' | 'cake_blown' 
-  | 'envelope' | 'letter' | 'moments' | 'song' | 'date' | 'success'
+  | 'envelope' | 'letter' | 'moments' | 'song'
 
 export default function GiftClient({ data }: Props) {
   const [loading, setLoading] = useState(true)
@@ -24,8 +24,6 @@ export default function GiftClient({ data }: Props) {
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const songAudioRef = useRef<HTMLAudioElement | null>(null)
-
-  const [noCount, setNoCount] = useState(0)
 
   const confettiRef = useRef<HTMLCanvasElement | null>(null)
   const confettiAnimRef = useRef<number | null>(null)
@@ -365,40 +363,6 @@ export default function GiftClient({ data }: Props) {
             onEnded={() => setIsSongPlaying(false)}
           />
 
-          <button className="btn-primary" style={{ marginTop: '2rem' }} onClick={() => navigateTo('date')}>
-            See your last surprise →
-          </button>
-        </div>
-      </div>
-
-      {/* ── SCREEN 8: DATE ── */}
-      <div className={`screen ${screen === 'date' ? 'visible' : ''}`}>
-        <div className="content-wrapper">
-          <p className="subtitle">✦ IMPORTANT QUESTION ✦</p>
-          <h1 className="gift-title">Will you stay with me forever?</h1>
-          
-          <div className="svg-container">
-            <Image src="/images/bear-ask.jpg" alt="Will you stay with me?" fill style={{ objectFit: 'cover', borderRadius: '50%' }} unoptimized />
-          </div>
-
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <button className="btn-primary" style={{ fontSize: `${1 + noCount * 0.1}rem`, padding: `${0.8 + noCount * 0.1}rem ${2 + noCount * 0.1}rem` }} onClick={() => { navigateTo('success'); setTimeout(launchConfetti, 300) }}>Yes!</button>
-            <button className="secret-link" style={{ padding: '0.8rem 1.5rem', background: '#161b22', borderRadius: '8px', border: '1px solid #30363d', margin: 0 }} onClick={() => setNoCount(noCount + 1)}>
-              {['No', 'Please? 🥺', 'Really?!', 'Are you sure?', 'Knew you would say yes!'][Math.min(noCount, 4)]}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* ── SCREEN 10: SUCCESS ── */}
-      <div className={`screen ${screen === 'success' ? 'visible' : ''}`}>
-        <Sparkles />
-        <div className="content-wrapper">
-          <p className="subtitle">✦ IT IS A YES! ✦</p>
-          <h1 className="gift-title">Knew you would say yes! 💙</h1>
-          <div className="svg-container">
-            <Image src="/images/bear-hug.gif" alt="Yay!" fill style={{ objectFit: 'cover', borderRadius: '50%' }} unoptimized />
-          </div>
         </div>
       </div>
     </div>
@@ -409,7 +373,6 @@ export default function GiftClient({ data }: Props) {
 // HELPER COMPONENTS & PURE SVGS
 // =============================================
 
-function Sparkles() { return (<div aria-hidden="true" style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: -1 }}>{Array.from({ length: 15 }).map((_, i) => (<span key={i} style={{ position: 'absolute', width: '3px', height: '3px', background: '#fff', borderRadius: '50%', top: `${10 + (i * 12) % 80}%`, left: `${5 + (i * 13) % 90}%`, boxShadow: '0 0 10px #38bdf8', opacity: 0.5 }}/>))}</div>) }
 function BuntingSVG() { return (<svg width="100%" height="80" viewBox="0 0 800 80" preserveAspectRatio="none" style={{ position: 'fixed', top: 0, left: 0, zIndex: 0, opacity: 0.7, pointerEvents: 'none' }}><line x1="0" y1="20" x2="800" y2="20" stroke="#1e3a8a" strokeWidth="2" />{[...Array(10)].map((_, i) => (<polygon key={i} points={`${30 + i * 80},20 ${60 + i * 80},20 ${45 + i * 80},60`} fill={i % 2 === 0 ? "#2563eb" : "#38bdf8"} />))}</svg>) }
 function CakeLitSVG() { return (<svg viewBox="0 0 200 200" fill="none" style={{ width: '100%', height: '100%' }}><ellipse cx="100" cy="180" rx="75" ry="10" fill="#0f172a"/><path d="M40 130 H160 V175 C160 178 150 180 100 180 C50 180 40 178 40 175 V130 Z" fill="#1e3a8a"/><rect x="55" y="90" width="90" height="40" rx="4" fill="#2563eb"/><rect x="70" y="55" width="60" height="35" rx="4" fill="#3b82f6"/><circle cx="50" cy="130" r="5" fill="#38bdf8"/><circle cx="80" cy="130" r="5" fill="#38bdf8"/><circle cx="110" cy="130" r="5" fill="#38bdf8"/><circle cx="140" cy="130" r="5" fill="#38bdf8"/><rect x="96" y="25" width="8" height="30" rx="1" fill="#38bdf8"/><line x1="96" y1="35" x2="104" y2="30" stroke="#0284c7" strokeWidth="2"/><g style={{ animation: 'pulse 1s infinite alternate', transformOrigin: '100px 22px' }}><path d="M100 8 C92 18 92 26 100 30 C108 26 108 18 100 8 Z" fill="#facc15"/></g></svg>) }
 function CakeBlownSVG() { return (<svg viewBox="0 0 200 200" fill="none" style={{ width: '100%', height: '100%' }}><ellipse cx="100" cy="180" rx="75" ry="10" fill="#0f172a"/><path d="M40 130 H160 V175 C160 178 150 180 100 180 C50 180 40 178 40 175 V130 Z" fill="#1e3a8a"/><rect x="55" y="90" width="90" height="40" rx="4" fill="#2563eb"/><rect x="70" y="55" width="60" height="35" rx="4" fill="#3b82f6"/><rect x="96" y="25" width="8" height="30" rx="1" fill="#38bdf8"/><path d="M100 20 Q 95 10 100 0 T 100 -10" stroke="#64748b" strokeWidth="2" fill="none" strokeLinecap="round" /></svg>) }
